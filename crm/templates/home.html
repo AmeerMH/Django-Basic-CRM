@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - CRM System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Welcome to CRM System</h1>
+    <p>This is your customer relationship management dashboard. Here you can manage all your customer interactions and data.</p>
+    
+    <div style="margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+        <div class="card" style="text-align: center; padding: 1.5rem;">
+            <h3>👥 Customers</h3>
+            <p>Manage your customer database and interactions</p>
+            <a href="{% url 'dashboard' %}" style="color: #3498db; text-decoration: none;">View Customers →</a>
+        </div>
+        
+        <div class="card" style="text-align: center; padding: 1.5rem;">
+            <h3>📊 Analytics</h3>
+            <p>Track your CRM metrics and performance</p>
+            <a href="#" style="color: #3498db; text-decoration: none;">View Analytics →</a>
+        </div>
+        
+        <div class="card" style="text-align: center; padding: 1.5rem;">
+            <h3>⚙️ Settings</h3>
+            <p>Configure your system settings</p>
+            <a href="{% url 'profile' %}" style="color: #3498db; text-decoration: none;">Go to Settings →</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

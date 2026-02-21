@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Customer - CRM System{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px;">
+    <div class="card">
+        <h1>Edit Customer</h1>
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label for="first_name">First Name</label>
+                    <input type="text" id="first_name" name="first_name" value="{{ customer.first_name }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="last_name">Last Name</label>
+                    <input type="text" id="last_name" name="last_name" value="{{ customer.last_name }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" value="{{ customer.email }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" value="{{ customer.phone }}">
+                </div>
+                
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" name="address" value="{{ customer.address }}">
+                </div>
+                
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="city" value="{{ customer.city }}">
+                </div>
+                
+                <div class="form-group">
+                    <label for="state">State</label>
+                    <input type="text" id="state" name="state" value="{{ customer.state }}">
+                </div>
+                
+                <div class="form-group">
+                    <label for="zip_code">Zip Code</label>
+                    <input type="text" id="zip_code" name="zip_code" value="{{ customer.zip_code }}">
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button type="submit">Update Customer</button>
+                <a href="{% url 'dashboard' %}" style="padding: 0.75rem 2rem; background-color: #95a5a6; color: white; border-radius: 4px; text-decoration: none; display: inline-block; border: none; cursor: pointer; font-size: 1rem; transition: background-color 0.3s;" onmouseover="this.style.backgroundColor='#7f8c8d'" onmouseout="this.style.backgroundColor='#95a5a6'">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
